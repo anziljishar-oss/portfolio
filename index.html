@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anzil VJ | Horror Portfolio</title>
+  <meta name="description" content="Interactive horror-themed portfolio of Anzil VJ, BCA student at Jain University Kochi, learning full stack AI development.">
+  <!-- Adds the "js" class so the dark intro only appears when JavaScript works -->
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to portfolio</a>
+  <div class="drips" id="drips" aria-hidden="true"></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- Always-visible controls -->
+  <div class="controls" role="group" aria-label="Experience controls">
+    <button id="skipBtn" type="button">Skip intro</button>
+    <button id="soundBtn" type="button" aria-pressed="false">Sound: off</button>
+    <button id="replayBtn" type="button">Replay intro</button>
+  </div>
+
+  <!-- ===== DARK INTRO ===== -->
+  <div id="intro" class="intro gate-on">
+    <!-- The scene is only visible where the flashlight shines (CSS mask) -->
+    <div id="scene" class="scene">
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="fog f1" aria-hidden="true"></div><div class="fog f2" aria-hidden="true"></div>
+      <p class="relic r1" aria-hidden="true">Some doors open only for the curious.</p>
+      <p class="relic r2" aria-hidden="true">Don't look away.</p>
+      <p class="relic r3" aria-hidden="true">Anzil VJ was here.</p>
+      <button id="ghost" class="ghost" type="button" aria-label="A hidden ghost. Activate it to wake it up.">
+        <svg viewBox="0 0 100 170" aria-hidden="true"><path d="M50 4C20 4 10 40 14 80 16 120 6 150 2 168H98C94 150 84 120 86 80 90 40 80 4 50 4Z" fill="#26242a"/><ellipse cx="50" cy="52" rx="19" ry="26" fill="#4a474f"/><ellipse class="eye" cx="42" cy="48" rx="3.5" ry="5" fill="#cfe9ff"/><ellipse class="eye" cx="58" cy="48" rx="3.5" ry="5" fill="#cfe9ff"/></svg>
+      </button>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <p class="hint" id="hint">Move your cursor to find what is hidden… (keyboard: arrow keys, then Tab)</p>
+
+    <!-- Sound gate -->
+    <section class="gate" aria-labelledby="gateTitle">
+      <p class="gate-title" id="gateTitle">You've entered a place where something is hiding...</p>
+      <p class="gate-note">Contains one short, loud jump scare. You can skip it at any time.</p>
+      <div class="gate-btns">
+        <button id="withSound" class="btn" type="button">Enter with sound</button>
+        <button id="silent" class="btn" type="button">Enter silently</button>
+      </div>
+    </section>
+
+    <!-- Jump scare layer: original ghost "Mira" -->
+    <div class="scare-layer" aria-hidden="true">
+      <div class="face-wrap">
+        <svg class="face" viewBox="0 0 400 500">
+          <defs>
+            <radialGradient id="pf" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#f3efe9"/><stop offset=".75" stop-color="#bdb6b6"/><stop offset="1" stop-color="#5a5058"/></radialGradient>
+            <radialGradient id="mg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#3a0006"/></radialGradient>
+          </defs>
+          <path d="M200 10C60 10 20 180 40 330 50 420 30 480 20 500H380C370 480 350 420 360 330 380 180 340 10 200 10Z" fill="#020202"/>
+          <path d="M200 60C275 60 305 150 298 245 292 335 255 410 200 440 145 410 108 335 102 245 95 150 125 60 200 60Z" fill="url(#pf)"/>
+          <ellipse cx="155" cy="205" rx="30" ry="42" fill="#000" transform="rotate(10 155 205)"/><ellipse cx="245" cy="205" rx="30" ry="42" fill="#000" transform="rotate(-10 245 205)"/>
+          <circle cx="155" cy="210" r="7" fill="#cfe9ff"/><circle cx="245" cy="210" r="7" fill="#cfe9ff"/>
+          <path d="M192 262q8 16 16 0" stroke="#7a6e72" stroke-width="3" fill="none"/>
+          <ellipse cx="200" cy="352" rx="38" ry="62" fill="url(#mg)"/>
+          <g stroke="#020202" stroke-width="7" stroke-linecap="round" fill="none"><path d="M118 70C100 200 110 300 96 420"/><path d="M285 70C305 200 292 300 308 420"/><path d="M150 62C130 140 128 200 126 260"/><path d="M252 62C272 140 274 200 276 260"/></g>
+          <path d="M200 60L190 120 204 165" stroke="#8b0000" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="blood-wipe" id="wipe" aria-hidden="true"></div>
+
+  <!-- ===== PORTFOLIO (becomes interactive after the intro) ===== -->
+  <div id="site">
+    <header class="site-header">
+      <a class="logo" href="#home">Anzil VJ</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+      </ul></nav>
+    </header>
+
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="wrap">
+          <p class="kicker">Jain University, Kochi</p>
+          <h1>Anzil VJ</h1>
+          <p class="role">BCA 1st-Year Student · <span id="typed"></span><span class="caret" aria-hidden="true">|</span></p>
+          <p class="lead">An enthusiastic BCA student passionate about programming, problem-solving and building creative digital solutions, learning something new in the dark every day.</p>
+          <div class="btn-row"><a class="btn" href="#projects">View Projects</a><a class="btn" href="#contact">Contact Me</a></div>
+        </div>
+      </section>
+
+      <section id="about" class="section stain">
+        <div class="wrap"><h2>About</h2><div class="divider"></div>
+          <div class="two">
+            <p class="rv">Edit this text: why you chose BCA, what draws you to computer science, and what you want to build. I'm in my first year, focused on full stack development with a growing interest in AI.</p>
+            <p class="rv">Learning goals: master the fundamentals, build one project every semester, and earn real certifications. Career goal: become a full stack AI developer.</p>
+          </div></div>
+      </section>
+
+      <section id="skills" class="section alt">
+        <div class="wrap"><h2>Skills</h2><div class="divider"></div>
+          <p class="note">Still learning. Edit or delete anything you haven't learned yet.</p>
+          <div class="grid">
+            <div class="panel rv"><h3>Languages</h3><ul class="chips"><li>C</li><li>Python</li><li>Java</li><li>JavaScript</li></ul></div>
+            <div class="panel rv"><h3>Web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+            <div class="panel rv"><h3>Fundamentals</h3><ul class="chips"><li>Data Structures</li><li>OOP</li><li>DBMS</li><li>Networks</li><li>Operating Systems</li></ul></div>
+            <div class="panel rv"><h3>Tools</h3><ul class="chips"><li>Git &amp; GitHub</li><li>VS Code</li><li>MySQL</li><li>Linux basics</li></ul></div>
+          </div></div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="wrap"><h2>Projects</h2><div class="divider"></div>
+          <p class="note">Sample projects. Replace the links with your own repositories and demos.</p>
+          <div class="grid">
+            <article class="card rv"><div class="thumb" role="img" aria-label="Project preview placeholder">PREVIEW</div><h3>Personal Portfolio</h3><p>This haunted site, built with plain HTML, CSS and JavaScript.</p><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="btn-row"><a class="btn sm" href="https://github.com/anziljishar-oss" target="_blank" rel="noopener">Source code</a><a class="btn sm" href="#home">Live demo</a></div></article>
+            <article class="card rv"><div class="thumb" role="img" aria-label="Project preview placeholder">PREVIEW</div><h3>Student Record System</h3><p>Add, search and delete student records.</p><ul class="chips"><li>Python</li></ul><div class="btn-row"><a class="btn sm" href="https://github.com/anziljishar-oss" target="_blank" rel="noopener">Source code</a><a class="btn sm" href="#contact">Ask for demo</a></div></article>
+            <article class="card rv"><div class="thumb" role="img" aria-label="Project preview placeholder">PREVIEW</div><h3>To-Do List</h3><p>Add tasks, tick them off, delete them.</p><ul class="chips"><li>JavaScript</li></ul><div class="btn-row"><a class="btn sm" href="https://github.com/anziljishar-oss" target="_blank" rel="noopener">Source code</a><a class="btn sm" href="#contact">Ask for demo</a></div></article>
+            <article class="card rv"><div class="thumb" role="img" aria-label="Project preview placeholder">PREVIEW</div><h3>Library Manager</h3><p>Track books and members with a database.</p><ul class="chips"><li>Python</li><li>MySQL</li></ul><div class="btn-row"><a class="btn sm" href="https://github.com/anziljishar-oss" target="_blank" rel="noopener">Source code</a><a class="btn sm" href="#contact">Ask for demo</a></div></article>
+          </div></div>
+      </section>
+
+      <section id="education" class="section alt">
+        <div class="wrap"><h2>Education</h2><div class="divider"></div>
+          <ol class="timeline">
+            <li class="rv"><b>Bachelor of Computer Applications (BCA)</b>Jain University, Kochi · First year · Current</li>
+            <li class="rv"><b>Expected graduation</b>Edit: add your year</li>
+            <li class="rv"><b>Previous qualification</b>Edit: school or higher secondary details</li>
+          </ol></div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="wrap"><h2>Experience</h2><div class="divider"></div>
+          <ol class="timeline">
+            <li class="rv"><b>Placeholder: first internship or role</b>Add the organisation, dates and what you did.</li>
+            <li class="rv"><b>Placeholder: achievement</b>Add a real hackathon, course or event here. Nothing here is real until you edit it.</li>
+          </ol></div>
+      </section>
+
+      <section id="contact" class="section alt stain">
+        <div class="wrap"><h2>Contact</h2><div class="divider"></div>
+          <div class="two">
+            <div class="panel"><p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+              <p>LinkedIn: <a href="https://www.linkedin.com/in/anzil-jishh-3a54b939b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener">Anzil's profile</a></p>
+              <p>GitHub: <a href="https://github.com/anziljishar-oss" target="_blank" rel="noopener">anziljishar-oss</a></p></div>
+            <form class="panel" id="form" novalidate>
+              <label for="fn">Name</label><input id="fn" autocomplete="name"><small class="err" id="en"></small>
+              <label for="fe">Email</label><input id="fe" type="email" autocomplete="email"><small class="err" id="ee"></small>
+              <label for="fm">Message</label><textarea id="fm" rows="4"></textarea><small class="err" id="em"></small>
+              <button class="btn" type="submit">Send via email app</button>
+              <p class="status" id="status" role="status"></p>
+            </form>
+          </div></div>
+      </section>
+    </main>
+    <footer><p>© <span id="year"></span> Anzil VJ. <span class="egg" tabindex="0">You are not alone.</span></p></footer>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
